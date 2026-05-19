@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduZA — National Learning Platform | virgimsi.pty.ltd</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2335;
+    --border: #1f2f4a;
+    --accent: #00d4ff;
+    --accent2: #00ff9d;
+    --accent3: #ff6b35;
+    --gold: #ffd700;
+    --text: #e8f0fe;
+    --muted: #6b7fa3;
+    --danger: #ff4757;
+    --success: #2ed573;
+    --warning: #ffa502;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(0,212,255,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== LANDING ===== */
+  #landing {
+    background: radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,255,157,0.05) 0%, transparent 50%),
+                var(--bg);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .logo-mark {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800; color: var(--bg);
+    margin: 0 auto 20px;
+    box-shadow: 0 0 40px rgba(0,212,255,0.4);
+    position: relative; z-index: 1;
+  }
+
+  .landing-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px; position: relative; z-index: 1;
+  }
+
+  .landing-sub {
+    color: var(--muted); font-size: 1rem; margin-bottom: 8px;
+    position: relative; z-index: 1;
+  }
+
+  .data-free-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,255,157,0.1); border: 1px solid rgba(0,255,157,0.3);
+    color: var(--accent2); padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+
+  .role-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px; max-width: 720px; width: 100%;
+    position: relative; z-index: 1;
+  }
+
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+
+  .role-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--card-accent, var(--accent));
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .role-card:hover { transform: translateY(-4px); border-color: var(--card-accent, var(--accent)); box-shadow: 0 12px 40px rgba(0,212,255,0.15); }
+  .role-card:hover::before { opacity: 0.05; }
+
+  .role-icon { font-size: 2rem; margin-bottom: 10px; position: relative; z-index: 1; }
+  .role-label { font-weight: 700; font-size: 1rem; position: relative; z-index: 1; }
+  .role-desc { font-size: 0.75rem; color: var(--muted); margin-top: 4px; position: relative; z-index: 1; }
+
+  /* ===== FORMS ===== */
+  .form-screen {
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 70%), var(--bg);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    width: 100%; max-width: 440px;
+    box-shadow: var(--shadow);
+  }
+
+  .form-header { text-align: center; margin-bottom: 28px; }
+  .form-header h2 { font-size: 1.5rem; font-weight: 700; }
+  .form-header p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--surface2); }
+
+  .btn {
+    width: 100%; padding: 13px;
+    border: none; border-radius: 8px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0099cc);
+    color: var(--bg);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,212,255,0.35); }
+
+  .btn-secondary {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    margin-top: 10px;
+  }
+
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-success { background: var(--success); color: var(--bg); }
+  .btn-sm { width: auto; padding: 7px 16px; font-size: 0.8rem; }
+
+  .link-btn { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.85rem; text-decoration: underline; font-family: 'Sora', sans-serif; }
+
+  /* ===== PIN DISPLAY ===== */
+  .pin-box {
+    background: var(--surface2);
+    border: 2px solid var(--accent2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin: 16px 0;
+  }
+
+  .pin-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 8px;
+    display: block;
+  }
+
+  .pin-timer {
+    font-size: 0.8rem; color: var(--muted); margin-top: 8px;
+  }
+
+  .timer-bar {
+    height: 4px; background: var(--border); border-radius: 2px; margin-top: 10px; overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%; background: var(--accent2); border-radius: 2px;
+    transition: width 1s linear, background 1s;
+  }
+
+  /* ===== DASHBOARD ===== */
+  #dashboard {
+    background: var(--bg);
+    flex-direction: column;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .topbar-brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+  .topbar-user { display: flex; align-items: center; gap: 10px; }
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; color: var(--bg);
+    overflow: hidden;
+  }
+
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+  }
+
+  .dash-layout { display: flex; flex: 1; }
+
+  .sidebar {
+    width: 220px; background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 12px;
+    flex-shrink: 0;
+  }
+
+  @media(max-width: 600px) { .sidebar { display: none; } }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    cursor: pointer; font-size: 0.88rem; color: var(--muted);
+    transition: all 0.2s; margin-bottom: 4px;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: rgba(0,212,255,0.08);
+    color: var(--accent);
+  }
+
+  .nav-section { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; padding: 12px 12px 6px; }
+
+  .main-content { flex: 1; padding: 24px; overflow-y: auto; }
+
+  /* ===== TABS ===== */
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ===== CARDS ===== */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--accent); }
+  .stat-value { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  th { background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,212,255,0.03); }
+
+  .badge {
+    display: inline-flex; align-items: center; padding: 3px 10px;
+    border-radius: 50px; font-size: 0.72rem; font-weight: 700;
+  }
+
+  .badge-green { background: rgba(46,213,115,0.15); color: var(--success); }
+  .badge-blue { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .badge-orange { background: rgba(255,165,2,0.15); color: var(--warning); }
+  .badge-red { background: rgba(255,71,87,0.15); color: var(--danger); }
+  .badge-gold { background: rgba(255,215,0,0.15); color: var(--gold); }
+
+  /* ===== EXAM/QUIZ ===== */
+  .exam-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px; margin-bottom: 16px;
+  }
+
+  .exam-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .exam-title { font-size: 1rem; font-weight: 700; }
+  .exam-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .question-block { margin-bottom: 24px; }
+  .question-text { font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .option-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .option-item:hover { border-color: var(--accent); background: rgba(0,212,255,0.06); }
+  .option-item.selected { border-color: var(--accent); background: rgba(0,212,255,0.1); }
+  .option-item.correct { border-color: var(--success); background: rgba(46,213,115,0.1); }
+  .option-item.wrong { border-color: var(--danger); background: rgba(255,71,87,0.1); }
+
+  .option-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--border); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
+  }
+
+  .option-item.selected .option-letter { background: var(--accent); color: var(--bg); }
+
+  /* ===== CAMERA ===== */
+  .camera-box {
+    background: #000;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+    max-width: 320px;
+  }
+
+  .camera-box video, .camera-box canvas { width: 100%; height: 100%; object-fit: cover; }
+
+  .camera-overlay {
+    position: absolute; inset: 0;
+    border: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    pointer-events: none;
+  }
+
+  .camera-label {
+    position: absolute; bottom: 8px; left: 8px;
+    background: rgba(0,0,0,0.7);
+    color: var(--accent2); font-size: 0.7rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 50px;
+  }
+
+  .face-ok { color: var(--success); }
+  .face-warn { color: var(--danger); }
+
+  /* ===== CONTENT CATALOG ===== */
+  .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+  .catalog-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px; cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .catalog-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .catalog-icon { font-size: 2rem; margin-bottom: 10px; }
+  .catalog-name { font-weight: 700; font-size: 0.9rem; }
+  .catalog-desc { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* ===== MODALS ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    width: 100%; max-width: 500px;
+    position: relative;
+    max-height: 90vh; overflow-y: auto;
+  }
+
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--surface2); border: none; color: var(--text);
+    width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== LIVE PROCTORING ===== */
+  .proctor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+
+  .proctor-tile {
+    background: #000; border-radius: 8px; overflow: hidden;
+    position: relative; aspect-ratio: 4/3;
+    border: 2px solid transparent;
+  }
+
+  .proctor-tile.alert { border-color: var(--danger); }
+  .proctor-tile.ok { border-color: var(--success); }
+
+  .proctor-name {
+    position: absolute; bottom: 4px; left: 4px; right: 4px;
+    background: rgba(0,0,0,0.75); color: #fff;
+    font-size: 0.68rem; padding: 2px 6px; border-radius: 4px;
+    text-align: center;
+  }
+
+  .proctor-status {
+    position: absolute; top: 4px; right: 4px;
+    font-size: 0.6rem; padding: 2px 8px; border-radius: 50px;
+    font-weight: 700;
+  }
+
+  .proctor-status.ok { background: var(--success); color: var(--bg); }
+  .proctor-status.alert { background: var(--danger); color: #fff; }
+
+  /* ===== TOAST ===== */
+  .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+
+  .toast {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 12px 18px; border-radius: 8px;
+    font-size: 0.85rem; max-width: 320px;
+    animation: slideIn 0.3s ease;
+  }
+
+  .toast.success { border-left-color: var(--success); }
+  .toast.error { border-left-color: var(--danger); }
+  .toast.warning { border-left-color: var(--warning); }
+
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* ===== OFFLINE BANNER ===== */
+  .offline-bar {
+    background: var(--warning); color: var(--bg);
+    text-align: center; padding: 6px; font-size: 0.8rem; font-weight: 700;
+    display: none;
+  }
+
+  .offline-bar.show { display: block; }
+
+  /* ===== UTILS ===== */
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .mb-4 { margin-bottom: 16px; }
+  .mb-6 { margin-bottom: 24px; }
+  .mt-2 { margin-top: 8px; }
+  .text-muted { color: var(--muted); font-size: 0.85rem; }
+  .text-sm { font-size: 0.82rem; }
+  .text-center { text-align: center; }
+  .w-full { width: 100%; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  @media(max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.4s; }
+
+  /* ===== SYNC STATUS ===== */
+  .sync-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.75rem; padding: 4px 12px; border-radius: 50px;
+  }
+
+  .sync-status.synced { background: rgba(46,213,115,0.1); color: var(--success); }
+  .sync-status.pending { background: rgba(255,165,2,0.1); color: var(--warning); }
+  .sync-status.offline { background: rgba(255,71,87,0.1); color: var(--danger); }
+  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* ===== FOOTER ===== */
+  .footer-note { text-align: center; padding: 12px; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- OFFLINE BAR -->
+<div class="offline-bar" id="offlineBar">⚡ You are offline — all progress is saved locally and will sync when connected</div>
+
+<!-- ==================== SCREEN: LANDING ==================== -->
+<div class="screen active" id="landing">
+  <div class="bg-grid"></div>
+  <div class="logo-mark">EZ</div>
+  <h1 class="landing-title">EduZA Platform</h1>
+  <p class="landing-sub">National Learning & Assessment Platform</p>
+  <p class="landing-sub" style="font-size:0.78rem;margin-bottom:4px;">TVET Colleges · Public & Private Schools · DBE & DHET Aligned</p>
+  <div class="data-free-badge">
+    <span>✓</span> DATA-FREE CERTIFIED · All Network Providers
+  </div>
+  <div class="role-grid">
+    <div class="role-card" style="--card-accent:#00d4ff" onclick="showScreen('loginScreen','learner')">
+      <div class="role-icon">🎓</div>
+      <div class="role-label">Learner</div>
+      <div class="role-desc">Write exams & tests</div>
+    </div>
+    <div class="role-card" style="--card-accent:#00ff9d" onclick="showScreen('loginScreen','educator')">
+      <div class="role-icon">📚</div>
+      <div class="role-label">Educator</div>
+      <div class="role-desc">Manage & monitor</div>
+    </div>
+    <div class="role-card" style="--card-accent:#ffd700" onclick="showScreen('loginScreen','admin')">
+      <div class="role-icon">🛡️</div>
+      <div class="role-label">Admin</div>
+      <div class="role-desc">Full system control</div>
+    </div>
+    <div class="role-card" style="--card-accent:#ff6b35" onclick="showScreen('registerScreen', null)">
+      <div class="role-icon">✨</div>
+      <div class="role-label">Register</div>
+      <div class="role-desc">Create new account</div>
+    </div>
+  </div>
+  <div class="footer-note" style="margin-top:32px;border:none;">
+    Founder: Virgilio Mbotjhwa Msibi · virgimsi.pty.ltd@outlook.com · 0717042037
+  </div>
+</div>
+
+<!-- ==================== SCREEN: LOGIN ==================== -->
+<div class="screen form-screen" id="loginScreen">
+  <div class="form-card">
+    <div class="form-header">
+      <div class="logo-mark" style="width:50px;height:50px;font-size:22px;margin-bottom:12px;">EZ</div>
+      <h2 id="loginTitle">Learner Login</h2>
+      <p>Enter your credentials to continue</p>
+    </div>
+    <div class="form-group">
+      <label>Email / Student Number</label>
+      <input type="text" id="loginEmail" placeholder="yourname@school.edu.za">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">Login</button>
+    <button class="btn btn-secondary" onclick="showScreen('landing')">← Back</button>
+    <div class="text-center mt-2">
+      <button class="link-btn" onclick="showScreen('pinResetScreen',null)">Forgot password?</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SCREEN: REGISTER ==================== -->
+<div class="screen form-screen" id="registerScreen">
+  <div class="form-card" style="max-width:500px;">
+    <div class="form-header">
+      <h2>Create Account</h2>
+      <p>Register for EduZA Platform</p>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="regFirst" placeholder="Thabo">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="regLast" placeholder="Dlamini">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="regEmail" placeholder="thabo@school.edu.za">
+    </div>
+    <div class="form-group">
+      <label>ID Number / Student Number</label>
+      <input type="text" id="regID" placeholder="0001234567890">
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Role</label>
+        <select id="regRole" onchange="updateRegFields()">
+          <option value="learner">Learner</option>
+          <option value="educator">Educator</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Institution Type</label>
+        <select id="regInstType" onchange="updateRegFields()">
+          <option value="public_school">Public School</option>
+          <option value="private_school">Private School</option>
+          <option value="tvet">TVET College</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" id="regSchoolGroup">
+      <label>School / College Name</label>
+      <select id="regSchool">
+        <option>Durban Girls' High School</option>
+        <option>Northwood School</option>
+        <option>Pinetown High School</option>
+        <option>Coastal KZN TVET College</option>
+        <option>Thekwini TVET College</option>
+        <option>Umfolozi TVET College</option>
+        <option>Other (specify below)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Grade / Level</label>
+      <select id="regGrade">
+        <option value="8">Grade 8</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12 (Matric)</option>
+        <option value="n1">N1</option>
+        <option value="n2">N2</option>
+        <option value="n3">N3</option>
+        <option value="n4">N4</option>
+        <option value="n5">N5</option>
+        <option value="n6">N6</option>
+        <option value="nc1">NC(V) L2</option>
+        <option value="nc2">NC(V) L3</option>
+        <option value="nc3">NC(V) L4</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="regPass" placeholder="Min 8 characters">
+    </div>
+    <div class="form-group">
+      <label>Profile Photo (for face verification)</label>
+      <input type="file" id="regPhoto" accept="image/*" style="color:var(--muted)">
+    </div>
+    <button class="btn btn-primary" onclick="doRegister()">Create Account</button>
+    <button class="btn btn-secondary" onclick="showScreen('landing')">← Back</button>
+  </div>
+</div>
+
+<!-- ==================== SCREEN: OTP ==================== -->
+<div class="screen form-screen" id="otpScreen">
+  <div class="form-card" style="max-width:380px;">
+    <div class="form-header">
+      <div style="font-size:2.5rem;margin-bottom:10px;">🔐</div>
+      <h2>One-Time PIN</h2>
+      <p id="otpContext">Your account PIN is shown below</p>
+    </div>
+    <div class="pin-box">
+      <span class="pin-value" id="pinDisplay">------</span>
+      <div class="pin-timer" id="pinTimerText">Expires in <strong id="pinCountdown">60</strong>s</div>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+    </div>
+    <p class="text-muted text-center" style="margin-bottom:16px;">Enter this PIN to verify your identity. It expires in 60 seconds.</p>
+    <div class="form-group">
+      <label>Enter PIN to Verify</label>
+      <input type="text" id="pinInput" placeholder="Enter 6-digit PIN" maxlength="6">
+    </div>
+    <button class="btn btn-primary" onclick="verifyOTP()">Verify PIN</button>
+    <button class="btn btn-secondary" onclick="showScreen('landing')">← Cancel</button>
+  </div>
+</div>
+
+<!-- ==================== SCREEN: PIN RESET ==================== -->
+<div class="screen form-screen" id="pinResetScreen">
+  <div class="form-card" style="max-width:380px;">
+    <div class="form-header">
+      <h2>Reset Password</h2>
+      <p>Enter your email — admin will generate a PIN</p>
+    </div>
+    <div class="form-group">
+      <label>Email / Student Number</label>
+      <input type="text" id="resetEmail" placeholder="yourname@school.edu.za">
+    </div>
+    <button class="btn btn-primary" onclick="requestReset()">Request Reset PIN</button>
+    <button class="btn btn-secondary" onclick="showScreen('landing')">← Back</button>
+  </div>
+</div>
+
+<!-- ==================== SCREEN: DASHBOARD ==================== -->
+<div class="screen" id="dashboard">
+  <div class="offline-bar" id="offlineBarDash">⚡ Offline — working from local storage</div>
+  <div class="topbar">
+    <div class="flex items-center gap-2">
+      <div class="logo-mark" style="width:36px;height:36px;font-size:15px;border-radius:8px;">EZ</div>
+      <span class="topbar-brand">EduZA Platform</span>
+    </div>
+    <div class="topbar-user">
+      <div class="sync-status synced" id="syncStatusBadge"><div class="sync-dot"></div><span>Synced</span></div>
+      <div class="status-dot" id="onlineDot"></div>
+      <div class="avatar" id="topAvatar">U</div>
+      <span style="font-size:0.85rem;" id="topName">User</span>
+      <button class="btn btn-sm btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="nav-section">Main</div>
+      <div class="nav-item active" onclick="switchTab('home')">🏠 Dashboard</div>
+      <div class="nav-item" onclick="switchTab('exams')" id="navExams">📝 Exams & Tests</div>
+      <div class="nav-item" onclick="switchTab('catalog')" id="navCatalog">📚 Curriculum</div>
+      <div class="nav-item" onclick="switchTab('results')" id="navResults">📊 My Results</div>
+
+      <div class="nav-section" id="educatorNav" style="display:none">Educator</div>
+      <div class="nav-item" onclick="switchTab('create')" id="navCreate" style="display:none">➕ Create Exam</div>
+      <div class="nav-item" onclick="switchTab('proctor')" id="navProctor" style="display:none">📷 Live Monitor</div>
+
+      <div class="nav-section" id="adminNav" style="display:none">Admin</div>
+      <div class="nav-item" onclick="switchTab('users')" id="navUsers" style="display:none">👥 Users</div>
+      <div class="nav-item" onclick="switchTab('approvals')" id="navApprovals" style="display:none">✅ Approvals</div>
+      <div class="nav-item" onclick="switchTab('passwords')" id="navPasswords" style="display:none">🔑 Passwords</div>
+      <div class="nav-item" onclick="switchTab('schools')" id="navSchools" style="display:none">🏫 Schools</div>
+
+      <div class="nav-section">Settings</div>
+      <div class="nav-item" onclick="switchTab('profile')">👤 Profile</div>
+      <div class="nav-item" onclick="switchTab('settings')">⚙️ Settings</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+      <!-- HOME TAB -->
+      <div class="tab-pane active" id="tab-home">
+        <h2 style="margin-bottom:4px;">Welcome back, <span id="welcomeName">User</span> 👋</h2>
+        <p class="text-muted mb-4" id="welcomeRole">Learner · Public School</p>
+
+        <div class="stat-grid" id="homeStats">
+          <div class="stat-card"><div class="stat-value" id="stat1">0</div><div class="stat-label">Exams Completed</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat2">0%</div><div class="stat-label">Average Score</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat3">0</div><div class="stat-label">Available Exams</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat4">0</div><div class="stat-label">Certificates</div></div>
+        </div>
+
+        <div class="section-title">📌 Upcoming Assessments</div>
+        <div id="upcomingExams">
+          <div class="exam-card">
+            <div class="exam-header">
+              <div>
+                <div class="exam-title">Mathematics — Chapter 4 Test</div>
+                <div class="exam-meta">Grade 10 · DBE · 30 mins · 20 questions</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startExam('math_gr10_ch4')">Start Now</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="text-sm" style="color:var(--muted);margin-top:6px;">Not started</div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-header">
+              <div>
+                <div class="exam-title">Life Sciences — Genetics Informal Task</div>
+                <div class="exam-meta">Grade 11 · DBE · 45 mins · 15 questions</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startExam('lifesci_gr11_gen')">Start Now</button>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-header">
+              <div>
+                <div class="exam-title">Engineering Studies N3 — Term Test</div>
+                <div class="exam-meta">TVET N3 · DHET · 60 mins · 25 questions</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startExam('eng_n3_term')">Start Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAMS TAB -->
+      <div class="tab-pane" id="tab-exams">
+        <div class="section-title">📝 Available Assessments</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <select style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-family:Sora,sans-serif;font-size:0.85rem;" id="filterSubject">
+            <option>All Subjects</option>
+            <option>Mathematics</option>
+            <option>Physical Sciences</option>
+            <option>Life Sciences</option>
+            <option>English</option>
+            <option>Accounting</option>
+            <option>Business Studies</option>
+            <option>Engineering Studies</option>
+            <option>Information Technology</option>
+          </select>
+          <select style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-family:Sora,sans-serif;font-size:0.85rem;" id="filterType">
+            <option>All Types</option>
+            <option>Formal Exam</option>
+            <option>Test</option>
+            <option>Informal Task</option>
+            <option>Assignment</option>
+          </select>
+        </div>
+        <div id="examsList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- ACTIVE EXAM TAB -->
+      <div class="tab-pane" id="tab-activeExam">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+          <div>
+            <h2 id="examRunTitle">Exam Title</h2>
+            <p class="text-muted" id="examRunMeta">Subject · Grade</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:JetBrains Mono,monospace;font-size:1.2rem;color:var(--accent);" id="examTimer">45:00</div>
+            <div class="camera-box" id="examCameraBox" style="max-width:120px;">
+              <video id="examCamera" autoplay muted playsinline></video>
+              <div class="camera-overlay"></div>
+              <div class="camera-label" id="faceStatus">🟡 Loading...</div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-bar mb-4">
+          <div class="progress-fill" id="examProgress" style="width:0%"></div>
+        </div>
+        <div id="questionsContainer"></div>
+        <button class="btn btn-primary" onclick="submitExam()" style="max-width:300px;margin-top:12px;">Submit Exam ✓</button>
+      </div>
+
+      <!-- CATALOG TAB -->
+      <div class="tab-pane" id="tab-catalog">
+        <div class="section-title">📚 Curriculum Catalog</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+          <button class="btn btn-sm btn-primary" onclick="showCatalog('dbe')">DBE — Basic Education</button>
+          <button class="btn btn-sm btn-secondary" onclick="showCatalog('dhet')">DHET — TVET Colleges</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+
+      <!-- RESULTS TAB -->
+      <div class="tab-pane" id="tab-results">
+        <div class="section-title">📊 My Results</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Assessment</th><th>Subject</th><th>Type</th><th>Score</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody id="resultsTableBody">
+              <tr><td colspan="6" class="text-center text-muted">No results yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CREATE EXAM TAB (Educator) -->
+      <div class="tab-pane" id="tab-create">
+        <div class="section-title">➕ Create New Assessment</div>
+        <div class="form-card" style="max-width:600px;">
+          <div class="form-group"><label>Assessment Title</label><input type="text" id="newExamTitle" placeholder="e.g. Mathematics Term 2 Test"></div>
+          <div class="grid-2">
+            <div class="form-group"><label>Subject</label>
+              <select id="newExamSubject">
+                <option>Mathematics</option><option>Physical Sciences</option><option>Life Sciences</option>
+                <option>English</option><option>Accounting</option><option>Business Studies</option>
+                <option>Engineering Studies</option><option>Information Technology</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Grade / Level</label>
+              <select id="newExamGrade">
+                <option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+                <option>Grade 11</option><option>Grade 12</option>
+                <option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option><option>N6</option>
+                <option>NC(V) L2</option><option>NC(V) L3</option><option>NC(V) L4</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Type</label>
+              <select id="newExamType">
+                <option>Formal Exam</option><option>Test</option><option>Informal Task</option><option>Assignment</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Duration (minutes)</label>
+              <input type="number" id="newExamDuration" value="45" min="5" max="180">
+            </div>
+          </div>
+          <div class="form-group"><label>Camera Monitoring</label>
+            <select id="newExamCamera">
+              <option value="1">Required — Face verification active</option>
+              <option value="0">Optional</option>
+            </select>
+          </div>
+          <div id="questionsBuilder">
+            <div class="section-title" style="margin-top:16px;">Questions <button class="btn btn-sm btn-secondary" onclick="addQuestion()" style="margin-left:8px;">+ Add Question</button></div>
+            <div id="questionsList"></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px;" onclick="publishExam()">Publish Assessment</button>
+        </div>
+      </div>
+
+      <!-- LIVE PROCTOR TAB (Educator/Admin) -->
+      <div class="tab-pane" id="tab-proctor">
+        <div class="section-title">📷 Live Exam Monitoring</div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+          <div class="badge badge-blue">🔴 LIVE</div>
+          <span class="text-muted text-sm">Session: Mathematics Term Test · 12 learners active</span>
+          <div class="sync-status synced"><div class="sync-dot"></div>All feeds connected</div>
+        </div>
+        <div class="proctor-grid" id="proctorGrid">
+          <!-- Generated by JS -->
+        </div>
+        <div style="margin-top:20px;">
+          <div class="section-title">⚠️ Alerts</div>
+          <div id="proctorAlerts">
+            <div style="background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.2);border-radius:8px;padding:14px;margin-bottom:10px;">
+              <strong style="color:var(--danger);">⚠ Face not detected</strong> — Thabo Nkosi · 14:32:10
+            </div>
+            <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:8px;padding:14px;">
+              <strong style="color:var(--warning);">⚠ Multiple faces detected</strong> — Nomsa Dlamini · 14:35:22
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN: USERS TAB -->
+      <div class="tab-pane" id="tab-users">
+        <div class="section-title" style="justify-content:space-between;flex-wrap:wrap;">
+          <span>👥 All Users</span>
+          <button class="btn btn-sm btn-primary" onclick="exportUsers()">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Role</th><th>School</th><th>Grade</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN: APPROVALS TAB -->
+      <div class="tab-pane" id="tab-approvals">
+        <div class="section-title">✅ Pending Approvals</div>
+        <div id="approvalsList">
+          <div class="exam-card">
+            <div class="exam-header">
+              <div>
+                <div class="exam-title">Sipho Mthembu</div>
+                <div class="exam-meta">Learner · Grade 11 · Northwood School · Registered 2 min ago</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-success" onclick="approveUser('sipho')">Approve + Send PIN</button>
+                <button class="btn btn-sm btn-danger" onclick="rejectUser('sipho')">Reject</button>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-header">
+              <div>
+                <div class="exam-title">Zanele Khumalo</div>
+                <div class="exam-meta">Educator · Coastal KZN TVET · Registered 5 min ago</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-success" onclick="approveUser('zanele')">Approve + Send PIN</button>
+                <button class="btn btn-sm btn-danger" onclick="rejectUser('zanele')">Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN: PASSWORDS TAB -->
+      <div class="tab-pane" id="tab-passwords">
+        <div class="section-title">🔑 User Passwords (Admin View)</div>
+        <p class="text-muted mb-4">As admin you can view all passwords and issue reset PINs. Handle with strict confidentiality.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Password</th><th>Last Changed</th><th>Actions</th></tr></thead>
+            <tbody id="passwordsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN: SCHOOLS TAB -->
+      <div class="tab-pane" id="tab-schools">
+        <div class="section-title">🏫 Registered Institutions</div>
+        <div class="catalog-grid" id="schoolsGrid">
+          <div class="catalog-card"><div class="catalog-icon">🏫</div><div class="catalog-name">Durban Girls' High</div><div class="catalog-desc">Public School · KZN · 245 learners</div></div>
+          <div class="catalog-card"><div class="catalog-icon">🏫</div><div class="catalog-name">Northwood School</div><div class="catalog-desc">Public School · KZN · 312 learners</div></div>
+          <div class="catalog-card"><div class="catalog-icon">🏛️</div><div class="catalog-name">Coastal KZN TVET</div><div class="catalog-desc">TVET College · KZN · 890 students</div></div>
+          <div class="catalog-card"><div class="catalog-icon">🏛️</div><div class="catalog-name">Thekwini TVET</div><div class="catalog-desc">TVET College · KZN · 1,200 students</div></div>
+          <div class="catalog-card"><div class="catalog-icon">🏛️</div><div class="catalog-name">Umfolozi TVET</div><div class="catalog-desc">TVET College · KZN · 780 students</div></div>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div class="tab-pane" id="tab-profile">
+        <div class="section-title">👤 My Profile</div>
+        <div class="form-card" style="max-width:440px;">
+          <div style="text-align:center;margin-bottom:24px;">
+            <div class="avatar" style="width:80px;height:80px;font-size:28px;margin:0 auto 12px;" id="profileAvatar">U</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Profile photo used for face verification during exams</div>
+          </div>
+          <div class="form-group"><label>Full Name</label><input type="text" id="profileName"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="profileEmail"></div>
+          <div class="form-group"><label>Change Password</label><input type="password" id="profilePass" placeholder="New password (leave blank to keep)"></div>
+          <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="tab-pane" id="tab-settings">
+        <div class="section-title">⚙️ Settings</div>
+        <div class="form-card" style="max-width:440px;">
+          <div class="form-group"><label>Language</label>
+            <select><option>English</option><option>Zulu</option><option>Xhosa</option><option>Sotho</option><option>Afrikaans</option></select>
+          </div>
+          <div class="form-group"><label>Data Saving Mode</label>
+            <select><option>Minimum Data (Recommended)</option><option>Standard</option></select>
+          </div>
+          <div class="form-group"><label>Camera Resolution During Exam</label>
+            <select><option>Low (480p) — Min Data</option><option>Medium (720p)</option></select>
+          </div>
+          <div class="form-group"><label>Offline Sync</label>
+            <select><option>Auto-sync when connected</option><option>Manual sync only</option></select>
+          </div>
+          <button class="btn btn-primary" onclick="toast('Settings saved','success')">Save Settings</button>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /dash-layout -->
+
+  <div class="footer-note">
+    EduZA Platform · Data-Free · DBE & DHET Aligned · © 2025 Virgilio Mbotjhwa Msibi · virgimsi.pty.ltd@outlook.com · 0717042037
+  </div>
+</div>
+
+<!-- ==================== MODAL: FACE VERIFICATION ==================== -->
+<div class="modal-overlay" id="faceModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('faceModal')">✕</button>
+    <div class="form-header">
+      <div style="font-size:2rem;margin-bottom:8px;">📷</div>
+      <h2>Face Verification</h2>
+      <p>We need to verify it's you before your exam begins</p>
+    </div>
+    <div style="display:flex;justify-content:center;margin-bottom:20px;">
+      <div class="camera-box" style="max-width:260px;width:100%;">
+        <video id="verifyCamera" autoplay muted playsinline></video>
+        <div class="camera-overlay"></div>
+        <div class="camera-label" id="verifyLabel">Detecting face...</div>
+      </div>
+    </div>
+    <div id="verifyStatus" class="text-center" style="margin-bottom:16px;font-size:0.9rem;color:var(--muted);">Position your face in the frame</div>
+    <button class="btn btn-primary" id="verifyBtn" onclick="completeFaceVerify()">Verify & Start Exam</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL: RESULTS ==================== -->
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('resultsModal')">✕</button>
+    <div class="form-header">
+      <div style="font-size:2.5rem;margin-bottom:8px;" id="resultEmoji">🎉</div>
+      <h2>Exam Complete!</h2>
+      <p id="resultExamName">Mathematics Term Test</p>
+    </div>
+    <div style="text-align:center;margin:24px 0;">
+      <div style="font-size:4rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="resultScore">85%</div>
+      <div style="color:var(--muted);margin-top:4px;" id="resultDetail">17/20 correct</div>
+    </div>
+    <div id="resultMessage" style="background:var(--surface2);border-radius:8px;padding:16px;margin-bottom:20px;font-size:0.9rem;"></div>
+    <button class="btn btn-primary" onclick="closeModal('resultsModal');switchTab('results')">View All Results</button>
+    <button class="btn btn-secondary" onclick="closeModal('resultsModal')">Back to Dashboard</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ADMIN PIN ==================== -->
+<div class="modal-overlay" id="adminPinModal">
+  <div class="modal" style="max-width:380px;">
+    <button class="modal-close" onclick="closeModal('adminPinModal')">✕</button>
+    <div class="form-header">
+      <h2>Generated PIN</h2>
+      <p id="adminPinFor">For user: ...</p>
+    </div>
+    <div class="pin-box">
+      <span class="pin-value" id="adminPinDisplay">------</span>
+      <div class="pin-timer">Expires in <strong id="adminPinCountdown">60</strong>s</div>
+      <div class="timer-bar"><div class="timer-fill" id="adminTimerFill" style="width:100%"></div></div>
+    </div>
+    <p class="text-muted text-center">Share this PIN with the user via SMS or in person. It expires in 60 seconds.</p>
+  </div>
+</div>
+
+<script>
+// ==================== STATE ====================
+let currentRole = 'learner';
+let currentUser = null;
+let pinTimeout = null;
+let examTimerInterval = null;
+let cameraStream = null;
+let pendingExamId = null;
+let examAnswers = {};
+let examTimeLeft = 2700;
+
+// Demo users stored in localStorage
+function getUsers() {
+  return JSON.parse(localStorage.getItem('eduzaUsers') || '[]');
+}
+function saveUsers(users) {
+  localStorage.setItem('eduzaUsers', JSON.stringify(users));
+}
+
+// Seed demo data
+function seedData() {
+  if (localStorage.getItem('eduzaSeeded')) return;
+  const users = [
+    { id: 'admin1', name: 'Virgilio Msibi', email: 'admin@eduzaplatform.co.za', password: 'Admin@1234', role: 'admin', status: 'approved', school: 'EduZA HQ', grade: 'N/A', photo: null },
+    { id: 'edu1', name: 'Mrs Nomsa Khumalo', email: 'nomsa@school.edu.za', password: 'Educat0r!', role: 'educator', status: 'approved', school: 'Northwood School', grade: 'N/A', photo: null },
+    { id: 'lea1', name: 'Thabo Dlamini', email: 'thabo@school.edu.za', password: 'L3arn3r!', role: 'learner', status: 'approved', school: 'Northwood School', grade: 'Grade 10', photo: null },
+    { id: 'lea2', name: 'Sipho Mthembu', email: 'sipho@school.edu.za', password: 'S1ph0Pass', role: 'learner', status: 'pending', school: 'Pinetown High', grade: 'Grade 11', photo: null },
+  ];
+  saveUsers(users);
+  localStorage.setItem('eduzaSeeded', '1');
+}
+seedData();
+
+// ==================== SCREEN MANAGEMENT ====================
+function showScreen(id, role) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const screen = document.getElementById(id);
+  if (screen) screen.classList.add('active');
+  if (role) {
+    currentRole = role;
+    const titles = { learner: 'Learner Login', educator: 'Educator Login', admin: 'Admin Login' };
+    const el = document.getElementById('loginTitle');
+    if (el) el.textContent = titles[role] || 'Login';
+  }
+}
+
+// ==================== AUTH ====================
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  if (!email || !pass) { toast('Please fill all fields', 'error'); return; }
+
+  const users = getUsers();
+  const user = users.find(u => (u.email === email || u.id === email) && u.password === pass);
+
+  if (!user) { toast('Invalid credentials', 'error'); return; }
+  if (user.status === 'pending') { toast('Account pending admin approval', 'warning'); return; }
+  if (user.role !== currentRole && !(currentRole === 'admin' && user.role === 'admin')) {
+    // Allow any role to login from any role card if credentials match
+  }
+
+  currentUser = user;
+  loadDashboard(user);
+}
+
+function doRegister() {
+  const first = document.getElementById('regFirst').value.trim();
+  const last = document.getElementById('regLast').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const idNum = document.getElementById('regID').value.trim();
+  const role = document.getElementById('regRole').value;
+  const school = document.getElementById('regSchool').value;
+  const grade = document.getElementById('regGrade').value;
+  const pass = document.getElementById('regPass').value;
+
+  if (!first || !last || !email || !idNum || !pass) { toast('Please fill all fields', 'error'); return; }
+  if (pass.length < 8) { toast('Password must be at least 8 characters', 'error'); return; }
+
+  const users = getUsers();
+  if (users.find(u => u.email === email)) { toast('Email already registered', 'error'); return; }
+
+  const newUser = {
+    id: 'usr_' + Date.now(),
+    name: first + ' ' + last,
+    email, idNum, role, school, grade, password: pass,
+    status: 'pending', photo: null
+  };
+  users.push(newUser);
+  saveUsers(users);
+
+  toast('Account created! Awaiting admin approval.', 'success');
+  showScreen('landing');
+}
+
+function logout() {
+  stopCamera();
+  currentUser = null;
+  showScreen('landing');
+}
+
+// ==================== DASHBOARD ====================
+function loadDashboard(user) {
+  showScreen('dashboard');
+  document.getElementById('topName').textContent = user.name.split(' ')[0];
+  document.getElementById('welcomeName').textContent = user.name.split(' ')[0];
+  document.getElementById('welcomeRole').textContent = capitalize(user.role) + ' · ' + user.school;
+  document.getElementById('topAvatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('profileName').value = user.name;
+  document.getElementById('profileEmail').value = user.email;
+  document.getElementById('profileAvatar').textContent = user.name[0].toUpperCase();
+
+  // Role-based nav visibility
+  const isAdmin = user.role === 'admin';
+  const isEducator = user.role === 'educator' || isAdmin;
+  ['navCreate','navProctor'].forEach(id => document.getElementById(id).style.display = isEducator ? 'flex' : 'none');
+  ['navUsers','navApprovals','navPasswords','navSchools'].forEach(id => document.getElementById(id).style.display = isAdmin ? 'flex' : 'none');
+  document.getElementById('educatorNav').style.display = isEducator ? 'block' : 'none';
+  document.getElementById('adminNav').style.display = isAdmin ? 'block' : 'none';
+
+  // Stats
+  document.getElementById('stat1').textContent = Math.floor(Math.random()*5);
+  document.getElementById('stat2').textContent = (60 + Math.floor(Math.random()*35)) + '%';
+  document.getElementById('stat3').textContent = 3;
+  document.getElementById('stat4').textContent = Math.floor(Math.random()*3);
+
+  loadExamsList();
+  loadCatalog('dbe');
+  if (isAdmin) { loadUsersTable(); loadPasswordsTable(); }
+  if (isEducator) loadProctorGrid();
+  switchTab('home');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const pane = document.getElementById('tab-' + name);
+  if (pane) pane.classList.add('active');
+}
+
+// ==================== EXAMS ====================
+const EXAMS_DB = [
+  { id: 'math_gr10_ch4', title: 'Mathematics — Algebra', subject: 'Mathematics', grade: 'Grade 10', type: 'Test', duration: 30, camera: true, questions: [
+    { q: 'Solve: 2x + 6 = 14', options: ['x = 3', 'x = 4', 'x = 10', 'x = 2'], answer: 1 },
+    { q: 'What is the value of x² when x = 5?', options: ['10', '25', '50', '15'], answer: 1 },
+    { q: 'Simplify: 3(x + 4) - 2x', options: ['x + 12', '5x + 4', 'x + 4', '3x + 12'], answer: 0 },
+  ]},
+  { id: 'lifesci_gr11_gen', title: 'Life Sciences — Genetics', subject: 'Life Sciences', grade: 'Grade 11', type: 'Informal Task', duration: 45, camera: true, questions: [
+    { q: 'What does DNA stand for?', options: ['Deoxyribonucleic Acid', 'Diribose Nucleic Acid', 'Deoxyribose Nitrogen Acid', 'Double Nucleic Acid'], answer: 0 },
+    { q: 'Which molecule carries genetic information?', options: ['Protein', 'ATP', 'DNA', 'Glucose'], answer: 2 },
+  ]},
+  { id: 'eng_n3_term', title: 'Engineering Studies N3', subject: 'Engineering Studies', grade: 'N3', type: 'Test', duration: 60, camera: true, questions: [
+    { q: 'What is Ohm\'s Law?', options: ['V = IR', 'V = I/R', 'V = I²R', 'V = R/I'], answer: 0 },
+    { q: 'A resistor of 10Ω with 5A current has voltage of:', options: ['2V', '50V', '15V', '0.5V'], answer: 1 },
+  ]},
+  { id: 'acc_gr12_ratios', title: 'Accounting — Financial Ratios', subject: 'Accounting', grade: 'Grade 12', type: 'Formal Exam', duration: 90, camera: true, questions: [
+    { q: 'Current ratio = ?', options: ['Current Assets / Current Liabilities', 'Total Assets / Total Liabilities', 'Net Income / Revenue', 'Equity / Assets'], answer: 0 },
+  ]},
+];
+
+function loadExamsList() {
+  const container = document.getElementById('examsList');
+  container.innerHTML = '';
+  EXAMS_DB.forEach(exam => {
+    container.innerHTML += `
+      <div class="exam-card">
+        <div class="exam-header">
+          <div>
+            <div class="exam-title">${exam.title}</div>
+            <div class="exam-meta">${exam.grade} · ${exam.type} · ${exam.duration} mins · ${exam.questions.length} questions</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="startExam('${exam.id}')">Start</button>
+        </div>
+        <div class="flex gap-2 mt-2">
+          <span class="badge badge-blue">${exam.subject}</span>
+          ${exam.camera ? '<span class="badge badge-orange">📷 Camera Required</span>' : ''}
+        </div>
+      </div>`;
+  });
+}
+
+function startExam(examId) {
+  pendingExamId = examId;
+  openModal('faceModal');
+  startVerifyCamera();
+}
+
+function completeFaceVerify() {
+  closeModal('faceModal');
+  stopCamera();
+  const exam = EXAMS_DB.find(e => e.id === pendingExamId);
+  if (!exam) return;
+  loadActiveExam(exam);
+}
+
+function loadActiveExam(exam) {
+  switchTab('activeExam');
+  document.getElementById('examRunTitle').textContent = exam.title;
+  document.getElementById('examRunMeta').textContent = exam.subject + ' · ' + exam.grade + ' · ' + exam.type;
+  examAnswers = {};
+  examTimeLeft = exam.duration * 60;
+  startExamTimer();
+  startExamCamera();
+  renderQuestions(exam);
+}
+
+function renderQuestions(exam) {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  exam.questions.forEach((q, qi) => {
+    const opts = q.options.map((opt, oi) => `
+      <div class="option-item" id="opt_${qi}_${oi}" onclick="selectAnswer(${qi},${oi},${exam.questions.length})">
+        <div class="option-letter">${String.fromCharCode(65+oi)}</div>
+        <div>${opt}</div>
+      </div>`).join('');
+    container.innerHTML += `
+      <div class="question-block">
+        <div class="question-text">Q${qi+1}. ${q.q}</div>
+        <div class="option-list">${opts}</div>
+      </div>`;
+  });
+}
+
+function selectAnswer(qi, oi, total) {
+  // Deselect others in this question
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`opt_${qi}_${i}`);
+    if (el) el.classList.remove('selected');
+  }
+  const el = document.getElementById(`opt_${qi}_${oi}`);
+  if (el) el.classList.add('selected');
+  examAnswers[qi] = oi;
+  const prog = (Object.keys(examAnswers).length / total) * 100;
+  document.getElementById('examProgress').style.width = prog + '%';
+}
+
+function startExamTimer() {
+  clearInterval(examTimerInterval);
+  examTimerInterval = setInterval(() => {
+    examTimeLeft--;
+    const m = Math.floor(examTimeLeft / 60);
+    const s = examTimeLeft % 60;
+    document.getElementById('examTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if (examTimeLeft <= 0) { clearInterval(examTimerInterval); submitExam(); }
+  }, 1000);
+}
+
+function submitExam() {
+  clearInterval(examTimerInterval);
+  stopCamera();
+  const exam = EXAMS_DB.find(e => e.id === pendingExamId);
+  if (!exam) { switchTab('home'); return; }
+  let correct = 0;
+  exam.questions.forEach((q, qi) => { if (examAnswers[qi] === q.answer) correct++; });
+  const pct = Math.round((correct / exam.questions.length) * 100);
+
+  // Save result
+  const results = JSON.parse(localStorage.getItem('eduzaResults') || '[]');
+  results.push({ examId: exam.id, title: exam.title, subject: exam.subject, score: pct, correct, total: exam.questions.length, date: new Date().toLocaleDateString() });
+  localStorage.setItem('eduzaResults', JSON.stringify(results));
+  loadResultsTable();
+
+  document.getElementById('resultEmoji').textContent = pct >= 50 ? '🎉' : '📚';
+  document.getElementById('resultExamName').textContent = exam.title;
+  document.getElementById('resultScore').textContent = pct + '%';
+  document.getElementById('resultDetail').textContent = `${correct}/${exam.questions.length} correct`;
+  document.getElementById('resultMessage').innerHTML = pct >= 50
+    ? `<strong style="color:var(--success)">Well done!</strong> You passed this assessment. Keep it up!`
+    : `<strong style="color:var(--warning)">Keep studying!</strong> Review the material and try again.`;
+  openModal('resultsModal');
+  switchTab('home');
+}
+
+function loadResultsTable() {
+  const results = JSON.parse(localStorage.getItem('eduzaResults') || '[]');
+  const tbody = document.getElementById('resultsTableBody');
+  if (!results.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No results yet</td></tr>'; return; }
+  tbody.innerHTML = results.map(r => `<tr>
+    <td>${r.title}</td><td>${r.subject}</td><td>—</td>
+    <td><strong style="color:${r.score>=50?'var(--success)':'var(--danger)'}">${r.score}%</strong></td>
+    <td>${r.date}</td>
+    <td><span class="badge ${r.score>=50?'badge-green':'badge-red'}">${r.score>=50?'Passed':'Failed'}</span></td>
+  </tr>`).join('');
+}
+
+// ==================== CAMERA ====================
+async function startVerifyCamera() {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 }, audio: false });
+    const vid = document.getElementById('verifyCamera');
+    vid.srcObject = cameraStream;
+    document.getElementById('verifyLabel').textContent = '✅ Face Detected';
+    document.getElementById('verifyStatus').innerHTML = '<span style="color:var(--success)">✓ Face detected — ready to verify</span>';
+  } catch (e) {
+    document.getElementById('verifyLabel').textContent = '⚠ No Camera';
+    document.getElementById('verifyStatus').innerHTML = '<span style="color:var(--warning)">Camera not available — you may proceed without camera</span>';
+  }
+}
+
+async function startExamCamera() {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 }, audio: false });
+    const vid = document.getElementById('examCamera');
+    vid.srcObject = cameraStream;
+    document.getElementById('faceStatus').textContent = '✅ Face OK';
+    simulateFaceDetection();
+  } catch (e) {
+    document.getElementById('faceStatus').textContent = '⚠ No Cam';
+  }
+}
+
+function simulateFaceDetection() {
+  setInterval(() => {
+    const status = document.getElementById('faceStatus');
+    if (!status) return;
+    const rand = Math.random();
+    if (rand > 0.92) { status.textContent = '⚠ Look here!'; status.style.background = 'rgba(255,71,87,0.8)'; }
+    else { status.textContent = '✅ Face OK'; status.style.background = 'rgba(0,0,0,0.7)'; }
+  }, 3000);
+}
+
+function stopCamera() {
+  if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+}
+
+// ==================== CATALOG ====================
+const DBE_CATALOG = [
+  { icon: '🔢', name: 'Mathematics', desc: 'Gr 8–12 · DBE Curriculum' },
+  { icon: '🧪', name: 'Physical Sciences', desc: 'Gr 10–12 · DBE' },
+  { icon: '🌿', name: 'Life Sciences', desc: 'Gr 10–12 · DBE' },
+  { icon: '📖', name: 'English Home Language', desc: 'Gr 8–12 · DBE' },
+  { icon: '📖', name: 'Afrikaans', desc: 'Gr 8–12 · DBE' },
+  { icon: '📊', name: 'Accounting', desc: 'Gr 10–12 · DBE' },
+  { icon: '💼', name: 'Business Studies', desc: 'Gr 10–12 · DBE' },
+  { icon: '🌍', name: 'Geography', desc: 'Gr 10–12 · DBE' },
+  { icon: '📜', name: 'History', desc: 'Gr 10–12 · DBE' },
+  { icon: '💻', name: 'Information Technology', desc: 'Gr 10–12 · DBE' },
+  { icon: '🎨', name: 'Visual Arts', desc: 'Gr 10–12 · DBE' },
+  { icon: '⚙️', name: 'Technical Sciences', desc: 'Gr 10–12 · DBE' },
+];
+
+const TVET_CATALOG = [
+  { icon: '⚡', name: 'Electrical Engineering', desc: 'N1–N6 · DHET' },
+  { icon: '🔧', name: 'Mechanical Engineering', desc: 'N1–N6 · DHET' },
+  { icon: '🏗️', name: 'Civil Engineering', desc: 'N1–N6 · DHET' },
+  { icon: '💻', name: 'Information Technology', desc: 'N4–N6 · DHET' },
+  { icon: '📊', name: 'Business Studies (TVET)', desc: 'N4–N6 · DHET' },
+  { icon: '🏥', name: 'Hospitality', desc: 'NC(V) L2–L4 · DHET' },
+  { icon: '🚗', name: 'Motor Vehicle Studies', desc: 'N1–N3 · DHET' },
+  { icon: '👗', name: 'Fashion Design', desc: 'NC(V) L2–L4 · DHET' },
+  { icon: '🌾', name: 'Agricultural Studies', desc: 'NC(V) L2–L4 · DHET' },
+  { icon: '📐', name: 'Building & Civil Technology', desc: 'N1–N6 · DHET' },
+  { icon: '🧪', name: 'Chemical Technology', desc: 'N4–N6 · DHET' },
+  { icon: '💉', name: 'Primary Health Care', desc: 'NC(V) L2–L4 · DHET' },
+];
+
+function loadCatalog(type) {
+  const grid = document.getElementById('catalogGrid');
+  const items = type === 'dbe' ? DBE_CATALOG : TVET_CATALOG;
+  grid.innerHTML = items.map(item => `
+    <div class="catalog-card" onclick="toast('Opening ${item.name} content...','info')">
+      <div class="catalog-icon">${item.icon}</div>
+      <div class="catalog-name">${item.name}</div>
+      <div class="catalog-desc">${item.desc}</div>
+    </div>`).join('');
+}
+
+function showCatalog(type) {
+  loadCatalog(type);
+}
+
+// ==================== ADMIN ====================
+function loadUsersTable() {
+  const users = getUsers();
+  const tbody = document.getElementById('usersTableBody');
+  tbody.innerHTML = users.map(u => `<tr>
+    <td>${u.name}</td>
+    <td><span class="badge ${u.role==='admin'?'badge-gold':u.role==='educator'?'badge-blue':'badge-green'}">${capitalize(u.role)}</span></td>
+    <td>${u.school || '—'}</td>
+    <td>${u.grade || '—'}</td>
+    <td><span class="badge ${u.status==='approved'?'badge-green':'badge-orange'}">${u.status}</span></td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}')">Remove</button></td>
+  </tr>`).join('');
+}
+
+function loadPasswordsTable() {
+  const users = getUsers();
+  const tbody = document.getElementById('passwordsTableBody');
+  tbody.innerHTML = users.map(u => `<tr>
+    <td>${u.name}</td>
+    <td>${u.email}</td>
+    <td>${capitalize(u.role)}</td>
+    <td><code style="font-family:JetBrains Mono,monospace;color:var(--accent)">${u.password}</code></td>
+    <td>Today</td>
+    <td><button class="btn btn-sm btn-secondary" onclick="adminResetPin('${u.id}','${u.name}')">Reset PIN</button></td>
+  </tr>`).join('');
+}
+
+function deleteUser(id) {
+  const users = getUsers().filter(u => u.id !== id);
+  saveUsers(users);
+  loadUsersTable();
+  loadPasswordsTable();
+  toast('User removed', 'success');
+}
+
+function approveUser(name) {
+  toast('Account approved! PIN sent to ' + name, 'success');
+  showAdminPin(name);
+}
+
+function rejectUser(name) {
+  toast('Account rejected for ' + name, 'error');
+}
+
+function adminResetPin(id, name) {
+  showAdminPin(name);
+}
+
+function showAdminPin(name) {
+  const pin = generatePIN();
+  document.getElementById('adminPinFor').textContent = 'For: ' + name;
+  document.getElementById('adminPinDisplay').textContent = pin;
+  openModal('adminPinModal');
+  startPinTimer('adminPinCountdown', 'adminTimerFill', 60, () => {
+    document.getElementById('adminPinDisplay').textContent = 'EXPIRED';
+    toast('PIN has expired', 'warning');
+  });
+}
+
+// ==================== OTP ====================
+function requestReset() {
+  const email = document.getElementById('resetEmail').value.trim();
+  if (!email) { toast('Enter your email', 'error'); return; }
+  toast('Reset request sent — contact admin with your ID', 'success');
+  showScreen('landing');
+}
+
+function generatePIN() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function startPinTimer(countdownId, fillId, seconds, onExpire) {
+  clearTimeout(pinTimeout);
+  let remaining = seconds;
+  const countdownEl = document.getElementById(countdownId);
+  const fillEl = document.getElementById(fillId);
+  const tick = () => {
+    remaining--;
+    if (countdownEl) countdownEl.textContent = remaining;
+    if (fillEl) fillEl.style.width = (remaining / seconds * 100) + '%';
+    if (remaining <= 10 && fillEl) fillEl.style.background = 'var(--danger)';
+    if (remaining <= 0) { if (onExpire) onExpire(); return; }
+    pinTimeout = setTimeout(tick, 1000);
+  };
+  pinTimeout = setTimeout(tick, 1000);
+}
+
+function verifyOTP() {
+  const input = document.getElementById('pinInput').value;
+  const displayed = document.getElementById('pinDisplay').textContent;
+  if (input === displayed) {
+    toast('PIN verified! Welcome.', 'success');
+    showScreen('landing');
+  } else {
+    toast('Invalid PIN', 'error');
+  }
+}
+
+// ==================== EDUCATOR ====================
+function loadProctorGrid() {
+  const learners = [
+    { name: 'Thabo D.', status: 'ok' },
+    { name: 'Nomsa K.', status: 'alert' },
+    { name: 'Sipho M.', status: 'ok' },
+    { name: 'Zanele N.', status: 'ok' },
+    { name: 'Bongani P.', status: 'alert' },
+    { name: 'Lindiwe S.', status: 'ok' },
+  ];
+  const grid = document.getElementById('proctorGrid');
+  grid.innerHTML = learners.map(l => `
+    <div class="proctor-tile ${l.status}">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2335,#0a1525);display:flex;align-items:center;justify-content:center;font-size:2rem;">👤</div>
+      <div class="proctor-name">${l.name}</div>
+      <div class="proctor-status ${l.status}">${l.status === 'ok' ? '✓ OK' : '⚠ ALERT'}</div>
+    </div>`).join('');
+}
+
+let questionCount = 0;
+function addQuestion() {
+  questionCount++;
+  const list = document.getElementById('questionsList');
+  list.innerHTML += `
+    <div class="exam-card" style="margin-bottom:12px;" id="q_${questionCount}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong>Question ${questionCount}</strong>
+        <button class="btn btn-sm btn-danger" onclick="document.getElementById('q_${questionCount}').remove()">Remove</button>
+      </div>
+      <div class="form-group"><label>Question Text</label><input type="text" placeholder="Type the question here..."></div>
+      <div class="grid-2">
+        <div class="form-group"><label>Option A</label><input type="text" placeholder="Option A"></div>
+        <div class="form-group"><label>Option B</label><input type="text" placeholder="Option B"></div>
+        <div class="form-group"><label>Option C</label><input type="text" placeholder="Option C"></div>
+        <div class="form-group"><label>Option D</label><input type="text" placeholder="Option D"></div>
+      </div>
+      <div class="form-group"><label>Correct Answer</label>
+        <select><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+      </div>
+    </div>`;
+}
+
+function publishExam() {
+  const title = document.getElementById('newExamTitle').value;
+  if (!title) { toast('Enter an exam title', 'error'); return; }
+  toast('Assessment "' + title + '" published successfully!', 'success');
+}
+
+function exportUsers() {
+  toast('Exporting user list as CSV...', 'info');
+}
+
+// ==================== MODALS ====================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); if (id === 'faceModal') stopCamera(); }
+
+// ==================== PROFILE ====================
+function saveProfile() {
+  if (currentUser) {
+    const newPass = document.getElementById('profilePass').value;
+    currentUser.name = document.getElementById('profileName').value;
+    currentUser.email = document.getElementById('profileEmail').value;
+    if (newPass) currentUser.password = newPass;
+    const users = getUsers().map(u => u.id === currentUser.id ? currentUser : u);
+    saveUsers(users);
+    loadPasswordsTable();
+    toast('Profile updated', 'success');
+  }
+}
+
+// ==================== TOAST ====================
+function toast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  container.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+// ==================== OFFLINE ====================
+window.addEventListener('online', () => {
+  document.getElementById('offlineBar').classList.remove('show');
+  document.getElementById('offlineBarDash').style.display = 'none';
+  const badge = document.getElementById('syncStatusBadge');
+  if (badge) { badge.className = 'sync-status synced'; badge.innerHTML = '<div class="sync-dot"></div><span>Synced</span>'; }
+  toast('Back online — syncing data...', 'success');
+});
+window.addEventListener('offline', () => {
+  document.getElementById('offlineBar').classList.add('show');
+  document.getElementById('offlineBarDash').style.display = 'block';
+  const badge = document.getElementById('syncStatusBadge');
+  if (badge) { badge.className = 'sync-status offline'; badge.innerHTML = '<div class="sync-dot"></div><span>Offline</span>'; }
+  toast('You are offline — working from local storage', 'warning');
+});
+
+// ==================== HELPERS ====================
+function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+function updateRegFields() {}
+
+// Pre-fill demo login for quick access
+document.addEventListener('DOMContentLoaded', () => {
+  // No auto-fill for security
+});
+</script>
+</body>
+</html>
